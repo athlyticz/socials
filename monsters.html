@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monsters Funday Football - Carry Chart Showdown</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a0a;
+            font-family: 'Roboto Condensed', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 1280px;
+            height: 720px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(180deg, #0d0d15 0%, #0a0a0f 100%);
+            overflow: hidden;
+        }
+
+        /* Animated background energy */
+        .energy-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .energy-wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(ellipse at center, transparent 0%, transparent 40%, rgba(124, 252, 0, 0.03) 50%, transparent 60%),
+                        radial-gradient(ellipse at 30% 70%, transparent 0%, transparent 40%, rgba(64, 224, 208, 0.03) 50%, transparent 60%);
+            animation: energyRotate 20s linear infinite;
+        }
+
+        @keyframes energyRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 10s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(720px) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-50px) scale(1); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nfl-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nfl-shield {
+            width: 35px;
+            height: 45px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><polygon points="20,0 40,12 40,38 20,50 0,38 0,12" fill="%23013369"/><polygon points="20,25 40,12 40,38 20,50 0,38 0,25" fill="%23D50A0A"/><text x="20" y="32" text-anchor="middle" fill="white" font-family="Arial Black" font-size="10" font-weight="bold">NFL</text></svg>') center/contain no-repeat;
+        }
+
+        .next-gen-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .next-gen-text .next {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: #D50A0A;
+            letter-spacing: 3px;
+        }
+
+        .next-gen-text .stats {
+            font-family: 'Oswald', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .monsters-badge {
+            background: linear-gradient(135deg, #7B68EE, #9370DB);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: white;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(123, 104, 238, 0.5);
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+
+        .chart-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(123, 104, 238, 0.5); }
+            50% { box-shadow: 0 0 50px rgba(123, 104, 238, 0.8); }
+        }
+
+        .live-badge {
+            background: #D50A0A;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: livePulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: dotBlink 1s ease-in-out infinite;
+        }
+
+        @keyframes dotBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Main content - side by side */
+        .main-content {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            bottom: 165px;
+            display: flex;
+        }
+
+        /* Player panels */
+        .player-panel {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-panel.eagles {
+            border-right: 2px solid rgba(124, 252, 0, 0.3);
+        }
+
+        .player-panel.chargers {
+            border-left: 2px solid rgba(64, 224, 208, 0.3);
+        }
+
+        /* Team header bar */
+        .team-header {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .eagles .team-header {
+            background: linear-gradient(90deg, rgba(0, 76, 84, 0.8), rgba(0, 76, 84, 0.3));
+        }
+
+        .chargers .team-header {
+            background: linear-gradient(90deg, rgba(0, 128, 198, 0.3), rgba(0, 128, 198, 0.8));
+        }
+
+        .team-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 3px;
+        }
+
+        .mascot-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: mascotBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes mascotBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .mike-icon {
+            background: radial-gradient(circle at 35% 35%, #90EE90, #228B22);
+            box-shadow: 0 0 15px rgba(124, 252, 0, 0.5);
+        }
+
+        .mike-icon::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .mike-icon::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #1a3d0a;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .sully-icon {
+            background: linear-gradient(180deg, #40E0D0, #3CB4A8);
+            box-shadow: 0 0 15px rgba(64, 224, 208, 0.5);
+            position: relative;
+        }
+
+        .sully-icon::before {
+            content: '👀';
+            font-size: 12px;
+        }
+
+        /* 3D Field */
+        .field-container {
+            flex: 1;
+            perspective: 700px;
+            perspective-origin: 50% 95%;
+            position: relative;
+            overflow: visible;
+            margin: 10px 15px;
+        }
+
+        .field-3d {
+            width: 100%;
+            height: 100%;
+            transform: rotateX(55deg);
+            transform-origin: 50% 95%;
+            position: relative;
+        }
+
+        .field {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #1a1a1a 0%, #1f1f1f 50%, #252525 100%);
+            border-left: 3px solid #444;
+            border-right: 3px solid #444;
+            border-top: 3px solid #444;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        /* Yard lines and markers */
+        .yard-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .yard-marker {
+            position: absolute;
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            color: rgba(255,255,255,0.25);
+            font-weight: 500;
+        }
+
+        .yard-marker.left { left: 5px; }
+        .yard-marker.right { right: 5px; }
+
+        /* Hash marks */
+        .hash-marks {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .hash {
+            position: absolute;
+            width: 1px;
+            height: 6px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Line of Scrimmage */
+        .los {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 5%;
+            height: 3px;
+            background: #0066FF;
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.8), 0 0 40px rgba(0, 102, 255, 0.4);
+            z-index: 10;
+        }
+
+        .los-text {
+            position: absolute;
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #0066FF;
+            bottom: -18px;
+        }
+
+        .los-text.left { left: 5px; }
+        .los-text.right { right: 5px; }
+
+        /* Routes SVG */
+        .routes-svg {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 20%;
+            z-index: 5;
+        }
+
+        .route-path {
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .route-green { 
+            stroke: #7CFC00; 
+            stroke-width: 4;
+            filter: drop-shadow(0 0 10px rgba(124, 252, 0, 1)) drop-shadow(0 0 20px rgba(124, 252, 0, 0.6));
+        }
+
+        .route-yellow { 
+            stroke: #FFD700; 
+            stroke-width: 3.5;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 1)) drop-shadow(0 0 16px rgba(255, 215, 0, 0.5));
+        }
+
+        .route-red { 
+            stroke: #FF4444; 
+            stroke-width: 3.5;
+            filter: drop-shadow(0 0 8px rgba(255, 68, 68, 1)) drop-shadow(0 0 16px rgba(255, 68, 68, 0.5));
+        }
+
+        /* Route drawing animation */
+        .route-path {
+            stroke-dasharray: 800;
+            stroke-dashoffset: 800;
+            animation: drawRoute 2.5s ease-out forwards;
+        }
+
+        @keyframes drawRoute {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Stagger route animations */
+        .route-1 { animation-delay: 0s; }
+        .route-2 { animation-delay: 0.15s; }
+        .route-3 { animation-delay: 0.3s; }
+        .route-4 { animation-delay: 0.45s; }
+        .route-5 { animation-delay: 0.6s; }
+        .route-6 { animation-delay: 0.75s; }
+        .route-7 { animation-delay: 0.9s; }
+        .route-8 { animation-delay: 1.05s; }
+        .route-9 { animation-delay: 1.2s; }
+        .route-10 { animation-delay: 1.35s; }
+        .route-11 { animation-delay: 1.5s; }
+        .route-12 { animation-delay: 1.65s; }
+        .route-13 { animation-delay: 1.8s; }
+
+        /* Touchdown marker */
+        .td-marker {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border: 3px solid #0066FF;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            animation: tdPulse 1.5s ease-in-out infinite;
+        }
+
+        .td-marker::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 2px solid #0066FF;
+            border-radius: 50%;
+        }
+
+        @keyframes tdPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 10px rgba(0, 102, 255, 0.8); }
+            50% { transform: translate(-50%, -50%) scale(1.15); box-shadow: 0 0 25px rgba(0, 102, 255, 1); }
+        }
+
+        /* Legend bar */
+        .legend-bar {
+            position: absolute;
+            bottom: 125px;
+            left: 0;
+            right: 0;
+            height: 35px;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            z-index: 50;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 11px;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .legend-line {
+            width: 25px;
+            height: 3px;
+            border-radius: 2px;
+        }
+
+        .legend-line.red { background: #FF4444; box-shadow: 0 0 6px rgba(255,68,68,0.6); }
+        .legend-line.yellow { background: #FFD700; box-shadow: 0 0 6px rgba(255,215,0,0.6); }
+        .legend-line.green { background: #7CFC00; box-shadow: 0 0 6px rgba(124,252,0,0.6); }
+
+        .legend-circle {
+            width: 14px;
+            height: 14px;
+            border: 2px solid #0066FF;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .legend-circle::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 1px solid #0066FF;
+            border-radius: 50%;
+        }
+
+        .los-label {
+            color: #0066FF;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* Chart title - removed, integrated into header */
+
+        /* Player cards */
+        .player-cards {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            display: flex;
+            z-index: 60;
+        }
+
+        .player-card {
+            flex: 1;
+            display: flex;
+            background: linear-gradient(90deg, #1a1a22 0%, #14141a 100%);
+        }
+
+        .player-card.eagles {
+            border-right: 1px solid rgba(124, 252, 0, 0.2);
+        }
+
+        .player-card.chargers {
+            border-left: 1px solid rgba(64, 224, 208, 0.2);
+            flex-direction: row-reverse;
+        }
+
+        .player-photo {
+            width: 120px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .player-photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7) 100%);
+        }
+
+        .player-number {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 5px;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .eagles .player-number {
+            background: linear-gradient(90deg, #004C54, #00676E);
+        }
+
+        .chargers .player-number {
+            background: linear-gradient(90deg, #0080C6, #0073B1);
+        }
+
+        .player-info {
+            flex: 1;
+            padding: 12px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chargers .player-info {
+            text-align: right;
+        }
+
+        .player-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .game-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 25px;
+        }
+
+        .chargers .stats-row {
+            justify-content: flex-end;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .stat-value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .stat-value.green { color: #7CFC00; }
+        .stat-value.cyan { color: #40E0D0; }
+        .stat-value.red { color: #FF6B6B; }
+
+        /* Center VS divider */
+        .vs-divider {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 120px;
+            background: linear-gradient(180deg, #7B68EE, #9370DB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 70;
+            box-shadow: 0 0 30px rgba(123, 104, 238, 0.5);
+        }
+
+        .vs-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Mascots floating */
+        .mascot {
+            position: absolute;
+            z-index: 80;
+        }
+
+        .mike-mascot {
+            left: 20px;
+            bottom: 130px;
+        }
+
+        .mike-body {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 35% 35%, #90EE90, #228B22);
+            border-radius: 50%;
+            position: relative;
+            animation: mascotFloat 3s ease-in-out infinite;
+            box-shadow: 0 8px 25px rgba(34, 139, 34, 0.6);
+        }
+
+        @keyframes mascotFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .mike-eye {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .mike-pupil {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle at 30% 30%, #2d5016, #1a3d0a);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: eyeLook 4s ease-in-out infinite;
+        }
+
+        @keyframes eyeLook {
+            0%, 100% { transform: translate(-50%, -50%); }
+            25% { transform: translate(-30%, -70%); }
+            50% { transform: translate(-70%, -50%); }
+            75% { transform: translate(-50%, -30%); }
+        }
+
+        .mike-pupil::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+        }
+
+        .sully-mascot {
+            right: 20px;
+            bottom: 130px;
+        }
+
+        .sully-body {
+            width: 55px;
+            height: 60px;
+            background: linear-gradient(180deg, #40E0D0, #3CB4A8);
+            border-radius: 28px 28px 20px 20px;
+            position: relative;
+            animation: mascotFloat 3s ease-in-out infinite 0.5s;
+            box-shadow: 0 8px 25px rgba(64, 224, 208, 0.6);
+        }
+
+        .sully-spots {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: 
+                radial-gradient(circle at 25% 30%, #9370DB 6px, transparent 6px),
+                radial-gradient(circle at 70% 25%, #9370DB 5px, transparent 5px),
+                radial-gradient(circle at 45% 55%, #9370DB 5px, transparent 5px),
+                radial-gradient(circle at 75% 60%, #9370DB 4px, transparent 4px),
+                radial-gradient(circle at 30% 75%, #9370DB 5px, transparent 5px);
+        }
+
+        .sully-eyes {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .sully-eye {
+            width: 12px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: inset 0 2px 3px rgba(0,0,0,0.1);
+        }
+
+        .sully-eye::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 8px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: sullyLook 4s ease-in-out infinite;
+        }
+
+        @keyframes sullyLook {
+            0%, 100% { transform: translateX(-50%); }
+            30% { transform: translateX(-20%); }
+            60% { transform: translateX(-80%); }
+        }
+
+        .sully-horns {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 25px;
+        }
+
+        .sully-horn {
+            width: 6px;
+            height: 12px;
+            background: linear-gradient(180deg, #9370DB, #7B68EE);
+            border-radius: 3px 3px 2px 2px;
+        }
+
+        .sully-horn:first-child { transform: rotate(-15deg); }
+        .sully-horn:last-child { transform: rotate(15deg); }
+
+        /* Scream energy meters */
+        .energy-meter {
+            position: absolute;
+            width: 25px;
+            height: 140px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 15px;
+            padding: 4px;
+            border: 2px solid;
+            top: 70px;
+        }
+
+        .energy-meter.mike {
+            left: 15px;
+            border-color: rgba(124, 252, 0, 0.4);
+        }
+
+        .energy-meter.sully {
+            right: 15px;
+            border-color: rgba(64, 224, 208, 0.4);
+        }
+
+        .energy-fill-bg {
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .energy-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-radius: 10px;
+            animation: energyPulse 4s ease-in-out infinite;
+        }
+
+        .energy-meter.mike .energy-fill {
+            background: linear-gradient(0deg, #7CFC00, #90EE90);
+            box-shadow: 0 0 15px rgba(124, 252, 0, 0.6);
+        }
+
+        .energy-meter.sully .energy-fill {
+            background: linear-gradient(0deg, #40E0D0, #7FFFD4);
+            box-shadow: 0 0 15px rgba(64, 224, 208, 0.6);
+            animation-delay: 0.5s;
+        }
+
+        @keyframes energyPulse {
+            0%, 100% { height: 40%; }
+            50% { height: 85%; }
+        }
+
+        .energy-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Oswald', sans-serif;
+            font-size: 7px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .energy-meter.mike .energy-label { color: #7CFC00; }
+        .energy-meter.sully .energy-label { color: #40E0D0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Animated background -->
+        <div class="energy-bg">
+            <div class="energy-wave"></div>
+        </div>
+        <div class="particles" id="particles"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="nfl-logo">
+                    <div class="nfl-shield"></div>
+                    <div class="next-gen-text">
+                        <span class="next">NEXT GEN</span>
+                        <span class="stats">STATS</span>
+                    </div>
+                </div>
+                <div class="monsters-badge">MONSTERS FUNDAY FOOTBALL</div>
+                <div class="chart-badge">CARRY CHART</div>
+            </div>
+            <div class="live-badge">
+                <div class="live-dot"></div>
+                LIVE
+            </div>
+        </div>
+
+        <!-- Energy meters -->
+        <div class="energy-meter mike">
+            <div class="energy-fill-bg">
+                <div class="energy-fill"></div>
+            </div>
+            <span class="energy-label">SCREAM PWR</span>
+        </div>
+        <div class="energy-meter sully">
+            <div class="energy-fill-bg">
+                <div class="energy-fill"></div>
+            </div>
+            <span class="energy-label">SCREAM PWR</span>
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Eagles / Barkley Panel -->
+            <div class="player-panel eagles">
+                <div class="team-header">
+                    <div class="mascot-icon mike-icon"></div>
+                    <span class="team-name">EAGLES</span>
+                </div>
+                <div class="field-container">
+                    <div class="field-3d">
+                        <div class="field" id="field-eagles">
+                            <div class="los">
+                                <span class="los-text left">LOS</span>
+                                <span class="los-text right">LOS</span>
+                            </div>
+                            
+                            <!-- Barkley's routes - based on actual carry chart -->
+                            <svg class="routes-svg" viewBox="0 0 100 80" preserveAspectRatio="none">
+                                <!-- TD Run - far left big gain -->
+                                <path class="route-path route-green route-1" d="M 12,75 Q 10,55 8,40 Q 6,25 10,12 Q 12,5 15,2"/>
+                                <!-- Big gains -->
+                                <path class="route-path route-green route-2" d="M 22,75 Q 18,55 14,40 Q 10,28 12,18"/>
+                                <path class="route-path route-green route-3" d="M 38,75 Q 32,50 25,35 Q 20,22 22,12"/>
+                                <path class="route-path route-green route-4" d="M 72,75 Q 78,50 82,35 Q 86,22 82,12"/>
+                                <path class="route-path route-green route-5" d="M 85,75 Q 88,55 90,40 Q 92,28 88,18"/>
+                                <!-- Medium gains - yellow -->
+                                <path class="route-path route-yellow route-6" d="M 32,75 Q 38,65 45,58 Q 55,50 62,45"/>
+                                <path class="route-path route-yellow route-7" d="M 42,75 Q 38,68 32,62 Q 25,55 20,50"/>
+                                <path class="route-path route-yellow route-8" d="M 52,75 Q 58,65 65,58 Q 72,50 78,45"/>
+                                <path class="route-path route-yellow route-9" d="M 60,75 Q 55,68 48,62 Q 42,55 38,50"/>
+                                <path class="route-path route-yellow route-10" d="M 68,75 Q 62,68 55,62 Q 48,55 42,50"/>
+                                <!-- Losses - red -->
+                                <path class="route-path route-red route-11" d="M 48,75 Q 52,78 58,80"/>
+                                <path class="route-path route-red route-12" d="M 55,75 Q 62,78 70,80"/>
+                            </svg>
+                            
+                            <!-- TD marker -->
+                            <div class="td-marker" style="left: 15%; top: 5%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chargers / Hampton Panel -->
+            <div class="player-panel chargers">
+                <div class="team-header">
+                    <span class="team-name">CHARGERS</span>
+                    <div class="mascot-icon sully-icon"></div>
+                </div>
+                <div class="field-container">
+                    <div class="field-3d">
+                        <div class="field" id="field-chargers">
+                            <div class="los">
+                                <span class="los-text left">LOS</span>
+                                <span class="los-text right">LOS</span>
+                            </div>
+                            
+                            <!-- Hampton's routes - based on actual carry chart -->
+                            <svg class="routes-svg" viewBox="0 0 100 80" preserveAspectRatio="none">
+                                <!-- Big gains -->
+                                <path class="route-path route-green route-1" d="M 18,75 Q 14,55 10,40 Q 8,28 12,18"/>
+                                <path class="route-path route-green route-2" d="M 82,75 Q 86,55 90,40 Q 92,28 88,18"/>
+                                <path class="route-path route-green route-3" d="M 75,75 Q 80,50 85,35 Q 88,25 84,15"/>
+                                <!-- Medium gains - yellow -->
+                                <path class="route-path route-yellow route-4" d="M 38,75 Q 45,65 52,58 Q 60,52 65,48"/>
+                                <path class="route-path route-yellow route-5" d="M 48,75 Q 44,68 38,62 Q 32,55 28,50"/>
+                                <path class="route-path route-yellow route-6" d="M 55,75 Q 50,68 44,62 Q 38,55 34,50"/>
+                                <path class="route-path route-yellow route-7" d="M 45,75 Q 52,68 58,62 Q 65,55 70,50"/>
+                                <path class="route-path route-yellow route-8" d="M 62,75 Q 56,68 50,62 Q 44,56 40,52"/>
+                                <!-- Losses - red (Hampton had a few) -->
+                                <path class="route-path route-red route-9" d="M 46,75 Q 42,78 36,80 Q 30,82 25,82"/>
+                                <path class="route-path route-red route-10" d="M 52,75 Q 56,78 62,80"/>
+                                <path class="route-path route-red route-11" d="M 58,75 Q 65,78 72,80 Q 78,81 82,81"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend-bar">
+            <div class="legend-item">
+                <div class="legend-line red"></div>
+                TACKLED FOR LOSS
+            </div>
+            <div class="legend-item">
+                <div class="legend-line yellow"></div>
+                0-5 YDS GAINED
+            </div>
+            <div class="legend-item">
+                <div class="legend-line green"></div>
+                5+ YDS GAINED/TD
+            </div>
+            <div class="legend-item">
+                <div class="legend-circle"></div>
+                TOUCHDOWN
+            </div>
+            <div class="legend-item">
+                <span class="los-label">LOS</span>
+                LINE OF SCRIMMAGE
+            </div>
+        </div>
+
+        <!-- Player Cards -->
+        <div class="player-cards">
+            <div class="player-card eagles">
+                <div class="player-photo">
+                    <img src="https://storage.googleapis.com/msgsndr/CWtGpll4aBGdvhJl0Gg7/media/6938564f35652b7bdc0749ea.png" alt="Saquon Barkley" onerror="this.style.display='none'">
+                    <div class="player-photo-overlay"></div>
+                    <div class="player-number">#26 / RB</div>
+                </div>
+                <div class="player-info">
+                    <div class="player-name">SAQUON BARKLEY</div>
+                    <div class="game-label">2025 VS CHARGERS</div>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-label">Carries</div>
+                            <div class="stat-value">20</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Yards</div>
+                            <div class="stat-value cyan">122</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">TD</div>
+                            <div class="stat-value green">1</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">RYOE</div>
+                            <div class="stat-value green">+39</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="player-card chargers">
+                <div class="player-photo">
+                    <img src="https://storage.googleapis.com/msgsndr/CWtGpll4aBGdvhJl0Gg7/media/693856b535652b690c076072.png" alt="Omarion Hampton" onerror="this.style.display='none'">
+                    <div class="player-photo-overlay"></div>
+                    <div class="player-number">#8 / RB</div>
+                </div>
+                <div class="player-info">
+                    <div class="player-name">OMARION HAMPTON</div>
+                    <div class="game-label">2025 VS EAGLES</div>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-label">Carries</div>
+                            <div class="stat-value">13</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Yards</div>
+                            <div class="stat-value cyan">56</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">TD</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">RYOE</div>
+                            <div class="stat-value green">+12</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VS Divider -->
+        <div class="vs-divider">
+            <span class="vs-text">VS</span>
+        </div>
+
+        <!-- Mascots -->
+        <div class="mascot mike-mascot">
+            <div class="mike-body">
+                <div class="mike-eye">
+                    <div class="mike-pupil"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mascot sully-mascot">
+            <div class="sully-body">
+                <div class="sully-spots"></div>
+                <div class="sully-horns">
+                    <div class="sully-horn"></div>
+                    <div class="sully-horn"></div>
+                </div>
+                <div class="sully-eyes">
+                    <div class="sully-eye"></div>
+                    <div class="sully-eye"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate yard lines for both fields
+        document.querySelectorAll('.field').forEach(field => {
+            for (let i = 1; i <= 6; i++) {
+                const percent = 20 + (i * 10);
+                const line = document.createElement('div');
+                line.className = 'yard-line';
+                line.style.bottom = `${percent}%`;
+                field.appendChild(line);
+
+                // Add markers
+                const yards = `+${i * 10}`;
+                const leftMarker = document.createElement('div');
+                leftMarker.className = 'yard-marker left';
+                leftMarker.textContent = yards;
+                leftMarker.style.bottom = `${percent - 1}%`;
+                field.appendChild(leftMarker);
+
+                const rightMarker = document.createElement('div');
+                rightMarker.className = 'yard-marker right';
+                rightMarker.textContent = yards;
+                rightMarker.style.bottom = `${percent - 1}%`;
+                field.appendChild(rightMarker);
+            }
+        });
+
+        // Generate particles
+        const particles = document.getElementById('particles');
+        const colors = ['#7CFC00', '#40E0D0', '#9370DB', '#FFD700'];
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.width = `${3 + Math.random() * 4}px`;
+            particle.style.height = particle.style.width;
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDelay = `${Math.random() * 10}s`;
+            particle.style.animationDuration = `${8 + Math.random() * 6}s`;
+            particles.appendChild(particle);
+        }
+
+        // Restart route animations periodically
+        setInterval(() => {
+            document.querySelectorAll('.route-path').forEach(path => {
+                path.style.animation = 'none';
+                path.offsetHeight;
+                path.style.animation = null;
+            });
+        }, 8000);
+    </script>
+</body>
+</html>
